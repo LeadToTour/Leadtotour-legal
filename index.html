@@ -4,48 +4,230 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>LeadToTour — Missed-Call Text-Back for Apartment Leasing Teams</title>
-<meta name="description" content="LeadToTour texts back prospective renters when a leasing office misses their call, so their inquiry still gets a response.">
+<meta name="description" content="When your leasing office misses a call, LeadToTour texts the renter back within 60 seconds, answers their questions, and books the tour — so the lead you already earned doesn't call the next property.">
 <style>
-  body { font-family: Georgia, 'Times New Roman', serif; max-width: 720px; margin: 0 auto; padding: 40px 24px; line-height: 1.65; color: #222; }
-  h1 { font-size: 1.9em; margin-bottom: 0.2em; }
-  h2 { font-size: 1.25em; margin-top: 1.8em; }
-  .tagline { color: #555; font-size: 1.1em; margin-bottom: 2em; }
-  .steps { padding-left: 1.2em; }
-  .steps li { margin-bottom: 0.6em; }
-  .disclosure { background: #f7f6f3; border: 1px solid #e2e0da; border-radius: 6px; padding: 18px 22px; margin-top: 1em; font-size: 0.97em; }
-  footer { margin-top: 3em; padding-top: 1em; border-top: 1px solid #ddd; color: #666; font-size: 0.9em; }
-  a { color: #1a5276; }
+  :root{
+    --ink:#101c2b; --ink-soft:#3c4a5c; --paper:#faf9f6; --card:#ffffff;
+    --line:#e7e3da; --accent:#0e7a63; --accent-deep:#0a5c4b; --gold:#b98a2f;
+    --bubble-in:#eceae5; --bubble-out:#0e7a63;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+    background:var(--paper); color:var(--ink); line-height:1.65; -webkit-font-smoothing:antialiased;}
+  h1,h2,h3,.serif{font-family:Georgia,'Times New Roman',serif; font-weight:600; letter-spacing:-0.01em;}
+  .wrap{max-width:1060px; margin:0 auto; padding:0 24px;}
+
+  /* NAV */
+  nav{position:sticky; top:0; z-index:50; background:rgba(250,249,246,.92); backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);}
+  .nav-inner{display:flex; align-items:center; justify-content:space-between; padding:14px 24px; max-width:1060px; margin:0 auto;}
+  .logo{font-family:Georgia,serif; font-size:1.25em; color:var(--ink); text-decoration:none;}
+  .logo b{color:var(--accent);}
+  .nav-cta{background:var(--ink); color:#fff; text-decoration:none; padding:9px 18px; border-radius:999px;
+    font-size:.92em; transition:background .2s;}
+  .nav-cta:hover{background:var(--accent-deep);}
+
+  /* HERO */
+  .hero{display:grid; grid-template-columns:1.15fr .85fr; gap:48px; align-items:center; padding:72px 0 56px;}
+  .kicker{display:inline-block; font-size:.8em; letter-spacing:.12em; text-transform:uppercase; color:var(--accent);
+    border:1px solid var(--accent); border-radius:999px; padding:4px 14px; margin-bottom:20px;}
+  .hero h1{font-size:clamp(2rem,4.6vw,3.1rem); line-height:1.15; margin-bottom:18px;}
+  .hero h1 em{font-style:normal; color:var(--accent);}
+  .hero p.lead{font-size:1.13em; color:var(--ink-soft); max-width:34em; margin-bottom:28px;}
+  .cta-row{display:flex; gap:14px; flex-wrap:wrap; align-items:center;}
+  .btn{display:inline-block; text-decoration:none; padding:13px 26px; border-radius:999px; font-size:1em;}
+  .btn-primary{background:var(--accent); color:#fff; box-shadow:0 6px 18px rgba(14,122,99,.25); transition:transform .15s, background .2s;}
+  .btn-primary:hover{background:var(--accent-deep); transform:translateY(-1px);}
+  .btn-ghost{color:var(--ink); border:1px solid var(--line); background:var(--card);}
+  .btn-ghost:hover{border-color:var(--ink);}
+
+  /* PHONE MOCKUP */
+  .phone{width:300px; margin:0 auto; background:#0d1420; border-radius:38px; padding:14px; box-shadow:0 24px 60px rgba(16,28,43,.35);}
+  .screen{background:#f6f5f2; border-radius:26px; overflow:hidden;}
+  .status{background:#fff; text-align:center; font-size:.72em; color:#888; padding:8px 0 6px; border-bottom:1px solid #eee;}
+  .thread{padding:14px 12px 18px; display:flex; flex-direction:column; gap:10px; min-height:360px;}
+  .bubble{max-width:82%; padding:9px 13px; border-radius:16px; font-size:.82em; line-height:1.45; opacity:0;
+    animation:pop .5s ease forwards;}
+  .in{background:var(--bubble-in); color:var(--ink); border-bottom-left-radius:5px; align-self:flex-start;}
+  .out{background:var(--bubble-out); color:#fff; border-bottom-right-radius:5px; align-self:flex-end;}
+  .stamp{font-size:.66em; color:#9a958c; text-align:center; opacity:0; animation:pop .5s ease forwards;}
+  @keyframes pop{from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:none;}}
+  .b1{animation-delay:.3s;} .b2{animation-delay:.9s;} .b3{animation-delay:1.6s;} .b4{animation-delay:2.3s;}
+  .b5{animation-delay:3.0s;} .b6{animation-delay:3.7s;} .b7{animation-delay:4.4s;}
+
+  /* STAT STRIP */
+  .stats{display:grid; grid-template-columns:repeat(3,1fr); gap:18px; padding:8px 0 8px;}
+  .stat{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:22px; text-align:center;}
+  .stat .n{font-family:Georgia,serif; font-size:2em; color:var(--accent);}
+  .stat .l{font-size:.9em; color:var(--ink-soft); margin-top:4px;}
+
+  section{padding:56px 0;}
+  .sec-title{font-size:1.7em; margin-bottom:10px;}
+  .sec-sub{color:var(--ink-soft); max-width:40em; margin-bottom:34px;}
+
+  /* HOW IT WORKS */
+  .steps{display:grid; grid-template-columns:repeat(4,1fr); gap:16px;}
+  .step{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:22px 18px; position:relative;}
+  .step .num{position:absolute; top:-14px; left:18px; background:var(--ink); color:#fff; width:28px; height:28px;
+    border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:.85em; font-family:Georgia,serif;}
+  .step h3{font-size:1.02em; margin:8px 0 8px;}
+  .step p{font-size:.9em; color:var(--ink-soft);}
+
+  /* MATH BAND */
+  .band{background:var(--ink); color:#f4f1ea; border-radius:20px; padding:44px 40px; display:grid;
+    grid-template-columns:1.2fr .8fr; gap:36px; align-items:center;}
+  .band h2{font-size:1.6em; margin-bottom:12px;}
+  .band p{color:#c9d2dd; font-size:1em;}
+  .band .figure{text-align:center; border-left:1px solid rgba(255,255,255,.15); padding-left:36px;}
+  .band .figure .big{font-family:Georgia,serif; font-size:2.6em; color:#7ed9c3;}
+  .band .figure .cap{font-size:.85em; color:#9fb0c2; margin-top:6px;}
+
+  /* GUEST CARD */
+  .duo{display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:center;}
+  .gcard{background:var(--card); border:1px solid var(--line); border-left:4px solid var(--accent); border-radius:12px;
+    padding:20px 22px; box-shadow:0 10px 30px rgba(16,28,43,.07); font-size:.92em;}
+  .gcard .gc-head{display:flex; justify-content:space-between; align-items:baseline; margin-bottom:10px;}
+  .gcard .gc-title{font-family:Georgia,serif; font-size:1.05em;}
+  .gcard .gc-time{font-size:.8em; color:#9a958c;}
+  .gcard dl{display:grid; grid-template-columns:auto 1fr; gap:5px 14px;}
+  .gcard dt{color:var(--ink-soft); font-size:.88em;}
+  .gcard dd{font-weight:600;}
+  .tag{display:inline-block; background:#e8f5f0; color:var(--accent-deep); font-size:.76em; padding:3px 10px;
+    border-radius:999px; margin-top:12px;}
+
+  /* DISCLOSURE */
+  .disclosure{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:26px 28px; font-size:.93em; color:var(--ink-soft);}
+  .disclosure h3{color:var(--ink); margin-bottom:10px; font-size:1.05em;}
+  .disclosure p{margin-bottom:12px;}
+  .disclosure a{color:var(--accent-deep);}
+
+  /* CONTACT */
+  .contact{text-align:center; padding:64px 0 72px;}
+  .contact h2{font-size:1.8em; margin-bottom:10px;}
+  .contact p{color:var(--ink-soft); margin-bottom:26px;}
+
+  footer{border-top:1px solid var(--line); padding:26px 0 40px; font-size:.88em; color:var(--ink-soft);}
+  .foot{display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;}
+  footer a{color:var(--ink-soft);}
+
+  @media(max-width:840px){
+    .hero{grid-template-columns:1fr; padding-top:44px; gap:36px;}
+    .stats{grid-template-columns:1fr; }
+    .steps{grid-template-columns:1fr 1fr;}
+    .band{grid-template-columns:1fr; padding:32px 26px;}
+    .band .figure{border-left:none; padding-left:0; border-top:1px solid rgba(255,255,255,.15); padding-top:24px;}
+    .duo{grid-template-columns:1fr;}
+  }
+  @media(max-width:520px){ .steps{grid-template-columns:1fr;} }
 </style>
 </head>
 <body>
-<h1>LeadToTour</h1>
-<p class="tagline">Missed-call text-back for apartment leasing teams. When your office can't answer, we make sure the renter still hears from you.</p>
 
-<h2>What We Do</h2>
-<p>Prospective renters call leasing offices all day — including evenings, weekends, and the exact moment your team is giving a tour. LeadToTour is a lightweight follow-up service for those missed calls: your property keeps its existing phone number, and when a call goes unanswered, the renter automatically receives a text message from LeadToTour inviting them to share their inquiry. Their reply is delivered to your leasing office — the office the renter was trying to reach — so you can respond before they call the next community on their list.</p>
+<nav>
+  <div class="nav-inner">
+    <a class="logo" href="/">Lead<b>To</b>Tour</a>
+    <a class="nav-cta" href="mailto:hello@leadtotour.com">Get in touch</a>
+  </div>
+</nav>
 
-<h2>How It Works</h2>
-<ol class="steps">
-  <li>A prospective renter calls a participating property's phone number.</li>
-  <li>The call goes unanswered, and the caller hears a recorded disclosure: press 1 to text with the leasing team (message and data rates may apply; reply STOP anytime), or stay on the line to leave a voicemail.</li>
-  <li>Only if the caller presses 1, LeadToTour sends a text message inviting them to reply with their leasing inquiry, and answers with a few short questions (move-in date, bedrooms, tour times) to build a complete inquiry.</li>
-  <li>The renter's reply is delivered to the leasing office they called — the intended recipient of their inquiry — and that office follows up directly.</li>
-</ol>
+<header class="wrap hero">
+  <div>
+    <span class="kicker">For apartment leasing teams</span>
+    <h1>Every missed call is a renter choosing <em>someone else's</em> building.</h1>
+    <p class="lead">LeadToTour catches the calls your leasing office can't answer. The renter gets a text back within sixty seconds, their questions get answered, and the tour gets booked — while your competitors' phones are still ringing out.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="mailto:hello@leadtotour.com?subject=Show%20me%20LeadToTour%20on%20my%20own%20line">See it on your own line</a>
+      <a class="btn btn-ghost" href="#how">How it works</a>
+    </div>
+  </div>
+  <div class="phone" aria-hidden="true">
+    <div class="screen">
+      <div class="status">Maple Court Apartments</div>
+      <div class="thread">
+        <div class="stamp b1">Today 6:12 PM — after your office closed</div>
+        <div class="bubble out b2">Sorry we missed your call at Maple Court! This is the leasing office's text line. Reply here with your question and we'll get back to you shortly.</div>
+        <div class="bubble in b3">hi! do you have any 2 bedrooms open for october?</div>
+        <div class="bubble out b4">We'd love to help with that. When are you hoping to move in?</div>
+        <div class="bubble in b5">first week of october if possible</div>
+        <div class="bubble out b6">Perfect. Want to see it in person? We have tours Tue 4:30 or Sat 11:00.</div>
+        <div class="bubble in b7">saturday works!! 🙌</div>
+      </div>
+    </div>
+  </div>
+</header>
 
-<h2>Text Messaging Program</h2>
-<div class="disclosure">
-<p><strong>How consumers opt in:</strong> Consumers opt in to the LeadToTour text messaging program by pressing 1 during a recorded disclosure prompt after their call to a participating property's phone number goes unanswered (see our <a href="opt-in.html">opt-in process</a>). No text message is sent unless the caller presses 1 during the disclosure. Consent is given directly to LeadToTour, applies only to this messaging program, and is not bundled with any other agreement. Text messages are sent only to phone numbers whose owners have first called a participating property and pressed 1; we never send messages to anyone who has not initiated contact and affirmatively opted in.</p>
-<p><strong>Program details:</strong> Message frequency varies by interaction — typically one follow-up message per missed call, plus replies to messages you send. Message and data rates may apply. Reply <strong>STOP</strong> at any time to cancel, or <strong>HELP</strong> for help. Consent is not a condition of purchasing any goods or services. No mobile information will be shared with third parties or affiliates for marketing or promotional purposes. Text messaging originator opt-in data and consent will not be shared with any third parties.</p>
-<p>Privacy Policy: <a href="https://leadtotour.com/privacy.html">https://leadtotour.com/privacy.html</a><br>
-Terms &amp; Conditions: <a href="https://leadtotour.com/terms.html">https://leadtotour.com/terms.html</a></p>
+<div class="wrap stats">
+  <div class="stat"><div class="n">60 sec</div><div class="l">from missed call to first text</div></div>
+  <div class="stat"><div class="n">24 / 7</div><div class="l">nights, weekends, mid-tour — every unanswered call</div></div>
+  <div class="stat"><div class="n">0</div><div class="l">changes to your phone number or how your phones work</div></div>
 </div>
 
-<h2>Contact</h2>
-<p>LeadToTour<br>
-Email: <a href="mailto:hello@leadtotour.com">hello@leadtotour.com</a></p>
+<section id="how" class="wrap">
+  <h2 class="sec-title">How it works</h2>
+  <p class="sec-sub">Your number stays your number. Your phones ring exactly like they do today. LeadToTour only wakes up on the calls nobody answered.</p>
+  <div class="steps">
+    <div class="step"><span class="num">1</span><h3>A renter calls</h3><p>They found you on Google, a sign, or a listing — and your team is with another prospect, or it's 8pm on a Sunday.</p></div>
+    <div class="step"><span class="num">2</span><h3>Nobody can answer</h3><p>The caller hears a short recorded prompt: press 1 to text with the leasing team, or stay on the line to leave a voicemail. Pressing 1 is their consent to receive texts.</p></div>
+    <div class="step"><span class="num">3</span><h3>The text goes out</h3><p>Within sixty seconds they're in a conversation — move-in date, bedrooms, tour times. The conversation your team would have had if they'd caught the phone.</p></div>
+    <div class="step"><span class="num">4</span><h3>Your team gets the guest card</h3><p>Name, number, needs, and the tour request — waiting for your staff, instead of a hang-up nobody ever knew about.</p></div>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="band">
+    <div>
+      <h2>The math your voicemail is hiding</h2>
+      <p>Renters don't leave voicemails — they call the next listing. One caught lead that signs is a full year of rent your building would have quietly lost. LeadToTour exists for exactly that call: the one at 6:12pm on a Saturday that used to disappear.</p>
+    </div>
+    <div class="figure">
+      <div class="big">$18,000+</div>
+      <div class="cap">typical yearly value of one signed lease — the cost of one missed call that never called back</div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="duo">
+    <div>
+      <h2 class="sec-title">What your team sees</h2>
+      <p class="sec-sub">No new software to learn. Every conversation becomes a clean guest card on a simple dashboard — who called, what they need, when they want to tour. Your team picks it up from there; nothing gets promised, quoted, or signed without a human.</p>
+    </div>
+    <div class="gcard">
+      <div class="gc-head"><span class="gc-title">Guest card — Maple Court</span><span class="gc-time">Sat 6:19 PM</span></div>
+      <dl>
+        <dt>Phone</dt><dd>(508) 555-0184</dd>
+        <dt>Move-in</dt><dd>First week of October</dd>
+        <dt>Bedrooms</dt><dd>2 BR</dd>
+        <dt>Tour</dt><dd>Saturday 11:00 AM ✓</dd>
+      </dl>
+      <span class="tag">Caught after hours — delivered to your team</span>
+    </div>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2 class="sec-title">Text Messaging Program</h2>
+  <div class="disclosure">
+    <p><strong>How consumers opt in:</strong> Consumers opt in to the LeadToTour text messaging program by pressing 1 during a recorded disclosure prompt after their call to a participating property's phone number goes unanswered (see our <a href="opt-in.html">opt-in process</a>). No text message is sent unless the caller presses 1 during the disclosure. Consent is given directly to LeadToTour, applies only to this messaging program, and is not bundled with any other agreement. Text messages are sent only to phone numbers whose owners have first called a participating property and pressed 1; we never send messages to anyone who has not initiated contact and affirmatively opted in.</p>
+    <p><strong>Program details:</strong> Message frequency varies by interaction — typically one follow-up message per missed call, plus replies to messages you send. Message and data rates may apply. Reply <strong>STOP</strong> at any time to cancel, or <strong>HELP</strong> for help. Consent is not a condition of purchasing any goods or services. No mobile information will be shared with third parties or affiliates for marketing or promotional purposes. Text messaging originator opt-in data and consent will not be shared with any third parties.</p>
+    <p>Privacy Policy: <a href="https://leadtotour.com/privacy.html">https://leadtotour.com/privacy.html</a><br>
+    Terms &amp; Conditions: <a href="https://leadtotour.com/terms.html">https://leadtotour.com/terms.html</a></p>
+  </div>
+</section>
+
+<section class="contact wrap" id="contact">
+  <h2>See it work on your own phone line</h2>
+  <p>The demo takes sixty seconds: call your leasing line, let it ring out, and watch the text arrive. One short visit to set up — nothing about your number changes.</p>
+  <a class="btn btn-primary" href="mailto:hello@leadtotour.com?subject=Show%20me%20LeadToTour%20on%20my%20own%20line">hello@leadtotour.com</a>
+</section>
 
 <footer>
-<a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms &amp; Conditions</a> &middot; &copy; 2026 LeadToTour
+  <div class="wrap foot">
+    <span>&copy; 2026 LeadToTour &middot; Brockton, Massachusetts</span>
+    <span><a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms &amp; Conditions</a> &middot; <a href="opt-in.html">Opt-In Process</a></span>
+  </div>
 </footer>
+
 </body>
 </html>
