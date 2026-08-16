@@ -3,212 +3,307 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LeadToTour — Missed-Call Text-Back for Apartment Leasing Teams</title>
-<meta name="description" content="When your leasing office misses a call, LeadToTour texts the renter back within 60 seconds, answers their questions, and books the tour — so the lead you already earned doesn't call the next property.">
+<title>LeadToTour — Missed-Call Text-Back for Apartment Leasing Teams · Boston, Mass.</title>
+<meta name="description" content="When your leasing office can't pick up, the renter gets a text back in sixty seconds — questions answered, tour booked. Built and run in Massachusetts.">
+<meta property="og:title" content="LeadToTour — Miss the call. Keep the renter.">
+<meta property="og:description" content="Missed call → text back in 60 seconds → tour booked. Your number stays your number. Built in Boston, Mass.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://leadtotour.com/">
+<meta name="theme-color" content="#10251f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3C8.8 3 3 8.1 3 14.4c0 3.5 1.8 6.6 4.6 8.7L6.5 28l5.6-2.6c1.2.3 2.5.5 3.9.5 7.2 0 13-5.1 13-11.4S23.2 3 16 3z' fill='%230e6b56'/%3E%3Cpath d='M17.6 8.5l-6.1 8h3.7l-1.2 6 6.1-8h-3.7l1.2-6z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root{
-    --ink:#101c2b; --ink-soft:#3c4a5c; --paper:#faf9f6; --card:#ffffff;
-    --line:#e7e3da; --accent:#0e7a63; --accent-deep:#0a5c4b; --gold:#b98a2f;
-    --bubble-in:#eceae5; --bubble-out:#0e7a63;
+    --paper:#f6f3ea; --paper-deep:#efe9db; --ink:#1a2330; --ink-soft:#4c5766;
+    --green:#0e6b56; --green-deep:#0a5243; --red:#b3402e; --gold:#b98a2f;
+    --rule:#d8d0bd; --card:#fbf9f3;
+    --serif:'Fraunces',Georgia,'Times New Roman',serif;
+    --sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+    --mono:'IBM Plex Mono','SF Mono',Menlo,monospace;
   }
   *{margin:0;padding:0;box-sizing:border-box;}
   html{scroll-behavior:smooth;}
-  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
-    background:var(--paper); color:var(--ink); line-height:1.65; -webkit-font-smoothing:antialiased;}
-  h1,h2,h3,.serif{font-family:Georgia,'Times New Roman',serif; font-weight:600; letter-spacing:-0.01em;}
-  .wrap{max-width:1060px; margin:0 auto; padding:0 24px;}
+  ::selection{background:var(--green); color:#fff;}
+  body{font-family:var(--sans); background:var(--paper); color:var(--ink); line-height:1.7; -webkit-font-smoothing:antialiased;}
+  h1,h2,h3{font-family:var(--serif); font-weight:600; letter-spacing:-0.012em; line-height:1.16;}
+  .wrap{max-width:1020px; margin:0 auto; padding:0 24px;}
+  .rule-double{border-top:3px double var(--rule);}
+  .mono{font-family:var(--mono);}
 
-  /* NAV */
-  nav{position:sticky; top:0; z-index:50; background:rgba(250,249,246,.92); backdrop-filter:blur(8px);
-    border-bottom:1px solid var(--line);}
-  .nav-inner{display:flex; align-items:center; justify-content:space-between; padding:14px 24px; max-width:1060px; margin:0 auto;}
-  .logo{font-family:Georgia,serif; font-size:1.25em; color:var(--ink); text-decoration:none;}
-  .logo b{color:var(--accent);}
-  .nav-cta{background:var(--ink); color:#fff; text-decoration:none; padding:9px 18px; border-radius:999px;
-    font-size:.92em; transition:background .2s;}
-  .nav-cta:hover{background:var(--accent-deep);}
+  /* MASTHEAD */
+  .mast-top{font-family:var(--mono); font-size:.68em; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-soft);
+    text-align:center; padding:10px 16px; border-bottom:1px solid var(--rule);}
+  nav{position:sticky; top:0; z-index:50; background:rgba(246,243,234,.94); backdrop-filter:blur(8px);
+    border-bottom:3px double var(--rule);}
+  .nav-inner{display:flex; align-items:center; justify-content:space-between; padding:16px 24px; max-width:1020px; margin:0 auto;}
+  .logo{font-family:var(--serif); font-size:1.5em; color:var(--ink); text-decoration:none; font-weight:600;}
+  .logo b{color:var(--green); font-weight:600;}
+  .nav-links{display:flex; align-items:center; gap:24px;}
+  .nav-links a{color:var(--ink-soft); text-decoration:none; font-size:.9em;}
+  .nav-links a:hover{color:var(--ink);}
+  .nav-cta{font-family:var(--mono); font-size:.8em !important; letter-spacing:.05em; color:var(--green-deep) !important;
+    border:1.5px solid var(--green); padding:8px 16px; border-radius:3px; transition:background .2s, color .2s;}
+  .nav-cta:hover{background:var(--green); color:#fff !important;}
+  @media(max-width:700px){ .nav-links a:not(.nav-cta){display:none;} }
 
   /* HERO */
-  .hero{display:grid; grid-template-columns:1.15fr .85fr; gap:48px; align-items:center; padding:72px 0 56px;}
-  .kicker{display:inline-block; font-size:.8em; letter-spacing:.12em; text-transform:uppercase; color:var(--accent);
-    border:1px solid var(--accent); border-radius:999px; padding:4px 14px; margin-bottom:20px;}
-  .hero h1{font-size:clamp(2rem,4.6vw,3.1rem); line-height:1.15; margin-bottom:18px;}
-  .hero h1 em{font-style:normal; color:var(--accent);}
-  .hero p.lead{font-size:1.13em; color:var(--ink-soft); max-width:34em; margin-bottom:28px;}
-  .cta-row{display:flex; gap:14px; flex-wrap:wrap; align-items:center;}
-  .btn{display:inline-block; text-decoration:none; padding:13px 26px; border-radius:999px; font-size:1em;}
-  .btn-primary{background:var(--accent); color:#fff; box-shadow:0 6px 18px rgba(14,122,99,.25); transition:transform .15s, background .2s;}
-  .btn-primary:hover{background:var(--accent-deep); transform:translateY(-1px);}
-  .btn-ghost{color:var(--ink); border:1px solid var(--line); background:var(--card);}
-  .btn-ghost:hover{border-color:var(--ink);}
+  .hero{display:grid; grid-template-columns:1.1fr .9fr; gap:56px; align-items:center; padding:76px 0 64px;}
+  .hero h1{font-size:clamp(2.3rem,5.4vw,3.8rem); margin-bottom:22px;}
+  .hero h1 .miss{color:var(--red);}
+  .hero h1 .keep{color:var(--green); font-style:italic;}
+  .hero p.lead{font-size:1.12em; color:var(--ink-soft); max-width:32em; margin-bottom:30px;}
+  .cta-row{display:flex; gap:16px; flex-wrap:wrap; align-items:center;}
+  .btn{display:inline-block; text-decoration:none; padding:14px 28px; border-radius:3px; font-size:.98em; font-weight:500;
+    transition:transform .15s, background .2s, color .2s;}
+  .btn-primary{background:var(--green); color:#fff; box-shadow:3px 3px 0 var(--green-deep);}
+  .btn-primary:hover{transform:translate(1px,1px); box-shadow:2px 2px 0 var(--green-deep);}
+  .btn-ghost{color:var(--ink); border:1.5px solid var(--ink); background:transparent;}
+  .btn-ghost:hover{background:var(--ink); color:var(--paper);}
+  .hero-note{margin-top:20px; font-family:var(--mono); font-size:.78em; color:var(--ink-soft);}
 
-  /* PHONE MOCKUP */
-  .phone{width:300px; margin:0 auto; background:#0d1420; border-radius:38px; padding:14px; box-shadow:0 24px 60px rgba(16,28,43,.35);}
-  .screen{background:#f6f5f2; border-radius:26px; overflow:hidden;}
-  .status{background:#fff; text-align:center; font-size:.72em; color:#888; padding:8px 0 6px; border-bottom:1px solid #eee;}
-  .thread{padding:14px 12px 18px; display:flex; flex-direction:column; gap:10px; min-height:360px;}
-  .bubble{max-width:82%; padding:9px 13px; border-radius:16px; font-size:.82em; line-height:1.45; opacity:0;
-    animation:pop .5s ease forwards;}
-  .in{background:var(--bubble-in); color:var(--ink); border-bottom-left-radius:5px; align-self:flex-start;}
-  .out{background:var(--bubble-out); color:#fff; border-bottom-right-radius:5px; align-self:flex-end;}
-  .stamp{font-size:.66em; color:#9a958c; text-align:center; opacity:0; animation:pop .5s ease forwards;}
-  @keyframes pop{from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:none;}}
-  .b1{animation-delay:.3s;} .b2{animation-delay:.9s;} .b3{animation-delay:1.6s;} .b4{animation-delay:2.3s;}
-  .b5{animation-delay:3.0s;} .b6{animation-delay:3.7s;} .b7{animation-delay:4.4s;}
+  /* PHONE — set like a photo in a frame, not floating on a blob */
+  .phone-frame{background:var(--card); border:1px solid var(--rule); padding:22px 22px 14px; box-shadow:6px 6px 0 var(--paper-deep);
+    transform:rotate(.8deg); max-width:346px; margin:0 auto;}
+  .phone{background:#141b26; border-radius:34px; padding:11px;}
+  .screen{background:#f6f5f1; border-radius:26px; overflow:hidden;}
+  .notch{background:#fff; padding:9px 0 7px; text-align:center; border-bottom:1px solid #ece9e2;}
+  .notch .prop{font-size:.78em; font-weight:600;}
+  .notch .sub{font-size:.62em; color:#98A0AC;}
+  .thread{padding:13px 11px 18px; display:flex; flex-direction:column; gap:9px; min-height:370px;}
+  .bubble{max-width:85%; padding:9px 13px; border-radius:16px; font-size:.8em; line-height:1.45; opacity:0; transform:translateY(10px);}
+  .in{background:#e9e7e0; color:var(--ink); border-bottom-left-radius:5px; align-self:flex-start;}
+  .out{background:var(--green); color:#fff; border-bottom-right-radius:5px; align-self:flex-end;}
+  .stamp{font-family:var(--mono); font-size:.6em; color:#9b968c; text-align:center; opacity:0;}
+  .thread.play .stamp,.thread.play .bubble{animation:pop .5s ease forwards;}
+  .thread.play .t1{animation-delay:.2s;} .thread.play .t2{animation-delay:.9s;} .thread.play .t3{animation-delay:1.8s;}
+  .thread.play .t4{animation-delay:2.7s;} .thread.play .t5{animation-delay:3.6s;} .thread.play .t6{animation-delay:4.5s;}
+  .thread.play .t7{animation-delay:5.6s;}
+  @keyframes pop{to{opacity:1; transform:none;}}
+  .frame-cap{font-family:var(--mono); font-size:.68em; color:var(--ink-soft); text-align:center; padding-top:12px;}
 
-  /* STAT STRIP */
-  .stats{display:grid; grid-template-columns:repeat(3,1fr); gap:18px; padding:8px 0 8px;}
-  .stat{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:22px; text-align:center;}
-  .stat .n{font-family:Georgia,serif; font-size:2em; color:var(--accent);}
-  .stat .l{font-size:.9em; color:var(--ink-soft); margin-top:4px;}
+  section{padding:64px 0;}
+  .eyebrow{font-family:var(--mono); font-size:.72em; letter-spacing:.16em; text-transform:uppercase; color:var(--gold);
+    display:block; margin-bottom:14px;}
+  .sec-title{font-size:clamp(1.5rem,3vw,2.1rem); margin-bottom:14px;}
+  .sec-sub{color:var(--ink-soft); max-width:41em; margin-bottom:36px;}
 
-  section{padding:56px 0;}
-  .sec-title{font-size:1.7em; margin-bottom:10px;}
-  .sec-sub{color:var(--ink-soft); max-width:40em; margin-bottom:34px;}
+  /* LEDGER — the receipt of one missed call */
+  .ledger{background:var(--card); border:1px solid var(--rule); box-shadow:6px 6px 0 var(--paper-deep); padding:34px 38px; max-width:640px;}
+  .ledger .l-head{font-family:var(--mono); font-size:.72em; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-soft);
+    border-bottom:1px dashed var(--rule); padding-bottom:12px; margin-bottom:6px; display:flex; justify-content:space-between;}
+  .lrow{display:grid; grid-template-columns:92px 1fr; gap:18px; padding:13px 0; border-bottom:1px dashed var(--rule); align-items:baseline;}
+  .lrow:last-child{border-bottom:none;}
+  .lrow .t{font-family:var(--mono); font-size:.8em; color:var(--ink-soft);}
+  .lrow .e{font-size:.95em;}
+  .lrow .e b{font-weight:600;}
+  .lrow.miss .t,.lrow.miss .e b{color:var(--red);}
+  .lrow.win .t,.lrow.win .e b{color:var(--green-deep);}
+  .consent-inline{font-family:var(--mono); font-size:.72em; background:#eaf2ee; color:var(--green-deep); padding:2px 8px; border-radius:3px;}
 
-  /* HOW IT WORKS */
-  .steps{display:grid; grid-template-columns:repeat(4,1fr); gap:16px;}
-  .step{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:22px 18px; position:relative;}
-  .step .num{position:absolute; top:-14px; left:18px; background:var(--ink); color:#fff; width:28px; height:28px;
-    border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:.85em; font-family:Georgia,serif;}
-  .step h3{font-size:1.02em; margin:8px 0 8px;}
-  .step p{font-size:.9em; color:var(--ink-soft);}
+  /* MATH — one number, set like a pull quote */
+  .math{border-top:3px double var(--rule); border-bottom:3px double var(--rule); padding:56px 0; text-align:center;}
+  .math .big{font-family:var(--serif); font-size:clamp(3rem,8vw,5rem); color:var(--ink); line-height:1;}
+  .math .big em{color:var(--red); font-style:normal;}
+  .math .cap{max-width:34em; margin:18px auto 0; color:var(--ink-soft);}
+  .math .cap b{color:var(--ink);}
 
-  /* MATH BAND */
-  .band{background:var(--ink); color:#f4f1ea; border-radius:20px; padding:44px 40px; display:grid;
-    grid-template-columns:1.2fr .8fr; gap:36px; align-items:center;}
-  .band h2{font-size:1.6em; margin-bottom:12px;}
-  .band p{color:#c9d2dd; font-size:1em;}
-  .band .figure{text-align:center; border-left:1px solid rgba(255,255,255,.15); padding-left:36px;}
-  .band .figure .big{font-family:Georgia,serif; font-size:2.6em; color:#7ed9c3;}
-  .band .figure .cap{font-size:.85em; color:#9fb0c2; margin-top:6px;}
-
-  /* GUEST CARD */
-  .duo{display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:center;}
-  .gcard{background:var(--card); border:1px solid var(--line); border-left:4px solid var(--accent); border-radius:12px;
-    padding:20px 22px; box-shadow:0 10px 30px rgba(16,28,43,.07); font-size:.92em;}
-  .gcard .gc-head{display:flex; justify-content:space-between; align-items:baseline; margin-bottom:10px;}
-  .gcard .gc-title{font-family:Georgia,serif; font-size:1.05em;}
-  .gcard .gc-time{font-size:.8em; color:#9a958c;}
-  .gcard dl{display:grid; grid-template-columns:auto 1fr; gap:5px 14px;}
+  /* DUO */
+  .duo{display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:center;}
+  .gcard{background:var(--card); border:1px solid var(--rule); border-left:4px solid var(--green); padding:24px 26px;
+    box-shadow:6px 6px 0 var(--paper-deep); font-size:.93em; transform:rotate(-.6deg);}
+  .gc-head{display:flex; justify-content:space-between; align-items:baseline; margin-bottom:14px;}
+  .gc-title{font-family:var(--serif); font-size:1.1em;}
+  .gc-time{font-family:var(--mono); font-size:.72em; color:#9b968c;}
+  .gcard dl{display:grid; grid-template-columns:auto 1fr; gap:7px 16px;}
   .gcard dt{color:var(--ink-soft); font-size:.88em;}
   .gcard dd{font-weight:600;}
-  .tag{display:inline-block; background:#e8f5f0; color:var(--accent-deep); font-size:.76em; padding:3px 10px;
-    border-radius:999px; margin-top:12px;}
+  .tag{display:inline-block; font-family:var(--mono); font-size:.7em; background:#eaf2ee; color:var(--green-deep);
+    padding:4px 10px; border-radius:3px; margin-top:14px;}
+
+  /* TEAM LETTER */
+  .letter{background:var(--card); border:1px solid var(--rule); box-shadow:6px 6px 0 var(--paper-deep);
+    padding:44px 48px; max-width:720px; margin:0 auto;}
+  .letter .from{font-family:var(--mono); font-size:.72em; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-soft);
+    margin-bottom:20px; border-bottom:1px dashed var(--rule); padding-bottom:14px;}
+  .letter p{margin-bottom:16px; color:var(--ink-soft); font-size:1em;}
+  .letter p:first-of-type{color:var(--ink);}
+  .letter .sig{font-family:var(--serif); font-style:italic; font-size:1.3em; color:var(--ink); margin-top:8px;}
+  .letter .sig-sub{font-family:var(--mono); font-size:.72em; color:var(--ink-soft); margin-top:4px;}
+
+  /* FAQ */
+  .faq{display:grid; gap:0; max-width:760px; border-top:1px solid var(--rule);}
+  details{border-bottom:1px solid var(--rule);}
+  summary{cursor:pointer; list-style:none; padding:20px 4px; font-weight:600; font-size:.98em; display:flex;
+    justify-content:space-between; align-items:center; gap:16px;}
+  summary::-webkit-details-marker{display:none;}
+  summary::after{content:'+'; font-family:var(--serif); font-size:1.3em; color:var(--green); transition:transform .25s; flex-shrink:0;}
+  details[open] summary::after{transform:rotate(45deg);}
+  details .a{padding:0 4px 22px; color:var(--ink-soft); font-size:.94em; max-width:56em;}
 
   /* DISCLOSURE */
-  .disclosure{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:26px 28px; font-size:.93em; color:var(--ink-soft);}
-  .disclosure h3{color:var(--ink); margin-bottom:10px; font-size:1.05em;}
-  .disclosure p{margin-bottom:12px;}
-  .disclosure a{color:var(--accent-deep);}
+  .disclosure{background:var(--card); border:1px solid var(--rule); padding:30px 32px; font-size:.92em; color:var(--ink-soft);}
+  .disclosure p{margin-bottom:13px;} .disclosure p:last-child{margin-bottom:0;}
+  .disclosure strong{color:var(--ink);} .disclosure a{color:var(--green-deep);}
 
   /* CONTACT */
-  .contact{text-align:center; padding:64px 0 72px;}
-  .contact h2{font-size:1.8em; margin-bottom:10px;}
-  .contact p{color:var(--ink-soft); margin-bottom:26px;}
+  .contact{text-align:center; padding:76px 0 84px;}
+  .contact h2{font-size:clamp(1.8rem,3.6vw,2.5rem); margin-bottom:14px;}
+  .contact p{color:var(--ink-soft); margin-bottom:30px; max-width:35em; margin-left:auto; margin-right:auto;}
 
-  footer{border-top:1px solid var(--line); padding:26px 0 40px; font-size:.88em; color:var(--ink-soft);}
-  .foot{display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;}
+  footer{border-top:3px double var(--rule); padding:28px 0 46px; font-size:.85em; color:var(--ink-soft);}
+  .foot{display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;}
   footer a{color:var(--ink-soft);}
+  .colophon{font-family:var(--mono); font-size:.78em; margin-top:14px; color:#8a8574;}
 
-  @media(max-width:840px){
-    .hero{grid-template-columns:1fr; padding-top:44px; gap:36px;}
-    .stats{grid-template-columns:1fr; }
-    .steps{grid-template-columns:1fr 1fr;}
-    .band{grid-template-columns:1fr; padding:32px 26px;}
-    .band .figure{border-left:none; padding-left:0; border-top:1px solid rgba(255,255,255,.15); padding-top:24px;}
+  .reveal{opacity:0; transform:translateY(20px); transition:opacity .7s ease, transform .7s ease;}
+  .reveal.on{opacity:1; transform:none;}
+
+  @media(max-width:860px){
+    .hero{grid-template-columns:1fr; padding-top:44px; gap:42px;}
+    .phone-frame{transform:none;}
     .duo{grid-template-columns:1fr;}
+    .ledger{padding:26px 22px;}
+    .letter{padding:32px 26px;}
   }
-  @media(max-width:520px){ .steps{grid-template-columns:1fr;} }
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none !important; transition:none !important;}
+    .bubble,.stamp{opacity:1 !important; transform:none !important;}
+    .reveal{opacity:1; transform:none;}
+  }
 </style>
 </head>
 <body>
 
-<nav>
+<div class="mast-top">Boston, Massachusetts &nbsp;·&nbsp; Missed-call text-back for apartment leasing &nbsp;·&nbsp; Est. 2026</div>
+<nav id="nav">
   <div class="nav-inner">
     <a class="logo" href="/">Lead<b>To</b>Tour</a>
-    <a class="nav-cta" href="mailto:hello@leadtotour.com">Get in touch</a>
+    <div class="nav-links">
+      <a href="#ledger">How it works</a>
+      <a href="#faq">Fair questions</a>
+      <a class="nav-cta" href="mailto:hello@leadtotour.com">HELLO@LEADTOTOUR.COM</a>
+    </div>
   </div>
 </nav>
 
 <header class="wrap hero">
   <div>
-    <span class="kicker">For apartment leasing teams</span>
-    <h1>Every missed call is a renter choosing <em>someone else's</em> building.</h1>
-    <p class="lead">LeadToTour catches the calls your leasing office can't answer. The renter gets a text back within sixty seconds, their questions get answered, and the tour gets booked — while your competitors' phones are still ringing out.</p>
+    <h1><span class="miss">Miss the call.</span><br><span class="keep">Keep the renter.</span></h1>
+    <p class="lead">When a renter calls your leasing office and nobody can answer, they get a text back within sixty seconds — their questions answered, their tour booked — instead of dialing the next building on their list.</p>
     <div class="cta-row">
       <a class="btn btn-primary" href="mailto:hello@leadtotour.com?subject=Show%20me%20LeadToTour%20on%20my%20own%20line">See it on your own line</a>
-      <a class="btn btn-ghost" href="#how">How it works</a>
+      <a class="btn btn-ghost" href="#ledger">Read the receipt</a>
     </div>
+    <p class="hero-note">// the demo runs on YOUR phone number. sixty seconds. nothing installed.</p>
   </div>
-  <div class="phone" aria-hidden="true">
-    <div class="screen">
-      <div class="status">Maple Court Apartments</div>
-      <div class="thread">
-        <div class="stamp b1">Today 6:12 PM — after your office closed</div>
-        <div class="bubble out b2">Sorry we missed your call at Maple Court! This is the leasing office's text line. Reply here with your question and we'll get back to you shortly.</div>
-        <div class="bubble in b3">hi! do you have any 2 bedrooms open for october?</div>
-        <div class="bubble out b4">We'd love to help with that. When are you hoping to move in?</div>
-        <div class="bubble in b5">first week of october if possible</div>
-        <div class="bubble out b6">Perfect. Want to see it in person? We have tours Tue 4:30 or Sat 11:00.</div>
-        <div class="bubble in b7">saturday works!! 🙌</div>
+  <div>
+    <div class="phone-frame">
+      <div class="phone" aria-hidden="true">
+        <div class="screen">
+          <div class="notch"><div class="prop">Maple Court Apartments</div><div class="sub">Text Message · Sat 6:12 PM</div></div>
+          <div class="thread" id="thread">
+            <div class="stamp t1">MISSED CALL — 6:12 PM, OFFICE CLOSED</div>
+            <div class="bubble out t2">Sorry we missed your call at Maple Court! This is the leasing office's text line. Reply here with your question and we'll get back to you shortly.</div>
+            <div class="bubble in t3">hi! do you have any 2 bedrooms open for october?</div>
+            <div class="bubble out t4">We'd love to help with that. When are you hoping to move in?</div>
+            <div class="bubble in t5">first week of october if possible</div>
+            <div class="bubble out t6">Perfect. Want to see it in person? We have tours Tue 4:30 or Sat 11:00.</div>
+            <div class="bubble in t7">saturday works!! 🙌</div>
+          </div>
+        </div>
       </div>
+      <div class="frame-cap">fig. 1 — the call your office never knew it missed</div>
     </div>
   </div>
 </header>
 
-<div class="wrap stats">
-  <div class="stat"><div class="n">60 sec</div><div class="l">from missed call to first text</div></div>
-  <div class="stat"><div class="n">24 / 7</div><div class="l">nights, weekends, mid-tour — every unanswered call</div></div>
-  <div class="stat"><div class="n">0</div><div class="l">changes to your phone number or how your phones work</div></div>
-</div>
-
-<section id="how" class="wrap">
-  <h2 class="sec-title">How it works</h2>
-  <p class="sec-sub">Your number stays your number. Your phones ring exactly like they do today. LeadToTour only wakes up on the calls nobody answered.</p>
-  <div class="steps">
-    <div class="step"><span class="num">1</span><h3>A renter calls</h3><p>They found you on Google, a sign, or a listing — and your team is with another prospect, or it's 8pm on a Sunday.</p></div>
-    <div class="step"><span class="num">2</span><h3>Nobody can answer</h3><p>The caller hears a short recorded prompt: press 1 to text with the leasing team, or stay on the line to leave a voicemail. Pressing 1 is their consent to receive texts.</p></div>
-    <div class="step"><span class="num">3</span><h3>The text goes out</h3><p>Within sixty seconds they're in a conversation — move-in date, bedrooms, tour times. The conversation your team would have had if they'd caught the phone.</p></div>
-    <div class="step"><span class="num">4</span><h3>Your team gets the guest card</h3><p>Name, number, needs, and the tour request — waiting for your staff, instead of a hang-up nobody ever knew about.</p></div>
+<section id="ledger" class="wrap">
+  <span class="eyebrow">How it works</span>
+  <h2 class="sec-title">Seven minutes, on the record</h2>
+  <p class="sec-sub">Your number stays your number. Your phones ring exactly like they do today. LeadToTour wakes up only on the calls nobody answered — here is one, minute by minute.</p>
+  <div class="ledger reveal">
+    <div class="l-head"><span>Call record — Saturday</span><span>Maple Court Apts.</span></div>
+    <div class="lrow miss"><span class="t">6:12:04 PM</span><span class="e"><b>Renter calls the leasing line.</b> Office closed since 5. Phone rings out.</span></div>
+    <div class="lrow"><span class="t">6:12:24 PM</span><span class="e">Recorded prompt: <b>"Press 1 to text with our leasing team,"</b> or stay on the line for voicemail. <span class="consent-inline">pressing 1 = documented consent</span></span></div>
+    <div class="lrow"><span class="t">6:12:31 PM</span><span class="e">Renter presses 1. Keypress logged with a timestamp.</span></div>
+    <div class="lrow"><span class="t">6:13:02 PM</span><span class="e"><b>Text delivered</b> — under sixty seconds from the missed call.</span></div>
+    <div class="lrow"><span class="t">6:13–6:19</span><span class="e">Short conversation: move-in date, bedrooms, tour times. The conversation your team would have had if they'd caught the phone.</span></div>
+    <div class="lrow win"><span class="t">6:19:47 PM</span><span class="e"><b>Tour booked for Saturday 11:00.</b> Guest card delivered to your team's dashboard.</span></div>
+    <div class="lrow"><span class="t">Monday 9 AM</span><span class="e">Your staff walks in to a name, a number, and a booked tour — instead of nothing at all.</span></div>
   </div>
 </section>
 
 <section class="wrap">
-  <div class="band">
-    <div>
-      <h2>The math your voicemail is hiding</h2>
-      <p>Renters don't leave voicemails — they call the next listing. One caught lead that signs is a full year of rent your building would have quietly lost. LeadToTour exists for exactly that call: the one at 6:12pm on a Saturday that used to disappear.</p>
-    </div>
-    <div class="figure">
-      <div class="big">$18,000+</div>
-      <div class="cap">typical yearly value of one signed lease — the cost of one missed call that never called back</div>
-    </div>
+  <div class="math reveal">
+    <div class="big">One missed call<br><em>= one lost lease</em></div>
+    <p class="cap">A renter who hears nothing doesn't call back — they sign up the street, and a year of that unit's rent walks out the door with them. <b>Catching just one of those calls pays for this service many times over.</b> That's the whole pitch.</p>
   </div>
 </section>
 
 <section class="wrap">
   <div class="duo">
-    <div>
-      <h2 class="sec-title">What your team sees</h2>
-      <p class="sec-sub">No new software to learn. Every conversation becomes a clean guest card on a simple dashboard — who called, what they need, when they want to tour. Your team picks it up from there; nothing gets promised, quoted, or signed without a human.</p>
+    <div class="reveal">
+      <span class="eyebrow">For your team</span>
+      <h2 class="sec-title">Every caught call becomes a clean guest card</h2>
+      <p class="sec-sub" style="margin-bottom:0;">No new software to learn. Who called, what they need, when they want to tour — on a simple page your team checks like email. And a hard rule built in: nothing gets quoted, promised, or signed without a human. The system hands your team the conversation. Your team closes it.</p>
     </div>
-    <div class="gcard">
-      <div class="gc-head"><span class="gc-title">Guest card — Maple Court</span><span class="gc-time">Sat 6:19 PM</span></div>
+    <div class="gcard reveal">
+      <div class="gc-head"><span class="gc-title">Guest card — Maple Court</span><span class="gc-time">SAT 6:19 PM</span></div>
       <dl>
         <dt>Phone</dt><dd>(508) 555-0184</dd>
         <dt>Move-in</dt><dd>First week of October</dd>
         <dt>Bedrooms</dt><dd>2 BR</dd>
         <dt>Tour</dt><dd>Saturday 11:00 AM ✓</dd>
       </dl>
-      <span class="tag">Caught after hours — delivered to your team</span>
+      <span class="tag">CAUGHT AFTER HOURS — DELIVERED TO YOUR TEAM</span>
     </div>
   </div>
 </section>
 
 <section class="wrap">
+  <div class="letter reveal">
+    <div class="from">From the LeadToTour team — Boston, Mass.</div>
+    <p>LeadToTour started by calling apartment offices across Massachusetts the way a renter would — evenings, lunch hours, Saturday afternoons — and hearing what renters hear: ringing, voicemail, nothing. Good buildings, run by good people, losing the lead they'd already earned.</p>
+    <p>We keep it deliberately small and direct. When you reach out, you talk to the people who built the system, wired your line, and know your property by name. No ticket queue, no offshore call center, no "your call is important to us."</p>
+    <p>We won't pretend it's magic, either. Your phones work exactly like they do today, and the worst case — a renter reaching your voicemail — is what happens to every caller now. The best case is a booked tour from a call you never knew you missed.</p>
+    <div class="sig">The LeadToTour Team</div>
+    <div class="sig-sub">BOSTON, MASS. · HELLO@LEADTOTOUR.COM</div>
+  </div>
+</section>
+
+<section id="faq" class="wrap">
+  <span class="eyebrow">Fair questions</span>
+  <h2 class="sec-title">The things owners ask</h2>
+  <div class="faq" style="margin-top:28px;">
+    <details class="reveal">
+      <summary>What happens if it makes a mistake?</summary>
+      <div class="a">It's not magic and we won't pretend it's flawless. Your number stays yours, your phones work exactly like today, and the system only wakes on calls nobody answered. Worst case, a renter gets your voicemail — which is what all of them get now. Best case, it catches the lead you were about to lose. If it can't understand a reply, it flags the raw message for your team instead of guessing.</div>
+    </details>
+    <details class="reveal">
+      <summary>Do I need new hardware or software?</summary>
+      <div class="a">No. Setup is one forwarding setting on your existing line — about thirty minutes, live the same visit. Your team's only "software" is a simple web page with your guest cards on it.</div>
+    </details>
+    <details class="reveal">
+      <summary>We have an answering service. Isn't that enough?</summary>
+      <div class="a">Ask it one question: when a caller hangs up before your service picks up — the hold-bailers your service never even sees — who texts them back? This isn't a replacement for humans; it keeps the lead warm until your human arrives. Some owners run both: the service for emergencies, LeadToTour for leasing.</div>
+    </details>
+    <details class="reveal">
+      <summary>Is it hard to leave?</summary>
+      <div class="a">No — and that's on purpose. Your number was always yours, so leaving means turning off one forwarding setting. If we ever give you a tracking number for your listings, we port it to you free or keep it live sixty days while you update ads. Nobody gets stranded.</div>
+    </details>
+    <details class="reveal">
+      <summary>Is this legal? Do renters consent to the texts?</summary>
+      <div class="a">Yes. No message is ever sent unless the caller presses 1 during a recorded disclosure — that's documented consent, logged with a timestamp. STOP and HELP work on every message. The full program terms are in the Text Messaging Program section below.</div>
+    </details>
+  </div>
+</section>
+
+<section class="wrap">
+  <span class="eyebrow">The fine print, in plain sight</span>
   <h2 class="sec-title">Text Messaging Program</h2>
-  <div class="disclosure">
+  <div class="disclosure reveal" style="margin-top:24px;">
     <p><strong>How consumers opt in:</strong> Consumers opt in to the LeadToTour text messaging program by pressing 1 during a recorded disclosure prompt after their call to a participating property's phone number goes unanswered (see our <a href="opt-in.html">opt-in process</a>). No text message is sent unless the caller presses 1 during the disclosure. Consent is given directly to LeadToTour, applies only to this messaging program, and is not bundled with any other agreement. Text messages are sent only to phone numbers whose owners have first called a participating property and pressed 1; we never send messages to anyone who has not initiated contact and affirmatively opted in.</p>
     <p><strong>Program details:</strong> Message frequency varies by interaction — typically one follow-up message per missed call, plus replies to messages you send. Message and data rates may apply. Reply <strong>STOP</strong> at any time to cancel, or <strong>HELP</strong> for help. Consent is not a condition of purchasing any goods or services. No mobile information will be shared with third parties or affiliates for marketing or promotional purposes. Text messaging originator opt-in data and consent will not be shared with any third parties.</p>
     <p>Privacy Policy: <a href="https://leadtotour.com/privacy.html">https://leadtotour.com/privacy.html</a><br>
@@ -217,17 +312,31 @@
 </section>
 
 <section class="contact wrap" id="contact">
+  <span class="eyebrow" style="display:inline-block;">No demo call. No sales sequence.</span>
   <h2>See it work on your own phone line</h2>
-  <p>The demo takes sixty seconds: call your leasing line, let it ring out, and watch the text arrive. One short visit to set up — nothing about your number changes.</p>
+  <p>Email us. We'll call your leasing line the way a renter would, and you'll watch the text arrive on your own phone. Sixty seconds, and you'll know exactly what your callers experience today — and what they could experience instead.</p>
   <a class="btn btn-primary" href="mailto:hello@leadtotour.com?subject=Show%20me%20LeadToTour%20on%20my%20own%20line">hello@leadtotour.com</a>
 </section>
 
 <footer>
-  <div class="wrap foot">
-    <span>&copy; 2026 LeadToTour &middot; Brockton, Massachusetts</span>
-    <span><a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms &amp; Conditions</a> &middot; <a href="opt-in.html">Opt-In Process</a></span>
+  <div class="wrap">
+    <div class="foot">
+      <span>&copy; 2026 LeadToTour &middot; Boston, Massachusetts</span>
+      <span><a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms &amp; Conditions</a> &middot; <a href="opt-in.html">Opt-In Process</a></span>
+    </div>
+    <div class="colophon">Set in Fraunces &amp; IBM Plex Mono. No trackers, no cookies, no pop-ups.</div>
   </div>
 </footer>
 
+<script>
+  var thread=document.getElementById('thread');
+  new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ thread.classList.add('play'); } });
+  },{threshold:.4}).observe(thread);
+  var ro=new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('on'); ro.unobserve(e.target); } });
+  },{threshold:.15});
+  document.querySelectorAll('.reveal').forEach(function(el){ ro.observe(el); });
+</script>
 </body>
 </html>
