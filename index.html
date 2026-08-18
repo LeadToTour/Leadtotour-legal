@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>LeadToTour — Missed-Call Text-Back for Apartment Leasing Teams · Boston, Mass.</title>
-<meta name="description" content="When your leasing office can't pick up, the renter gets a text back in sixty seconds — questions answered, tour booked. Built and run in Massachusetts.">
+<meta name="description" content="When your leasing office can't pick up, the renter gets a text back in sixty seconds — questions answered, tour request in your team's hands. Built and run in Massachusetts.">
 <meta property="og:title" content="LeadToTour — Miss the call. Keep the renter.">
-<meta property="og:description" content="Missed call → text back in 60 seconds → tour booked. Your number stays your number. Built in Boston, Mass.">
+<meta property="og:description" content="Missed call → text back in 60 seconds → the lead lands with your team. Your number stays your number. Built in Boston, Mass.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://leadtotour.com/">
 <meta name="theme-color" content="#10251f">
@@ -79,7 +79,7 @@
   .thread.play .stamp,.thread.play .bubble{animation:pop .5s ease forwards;}
   .thread.play .t1{animation-delay:.2s;} .thread.play .t2{animation-delay:.9s;} .thread.play .t3{animation-delay:1.8s;}
   .thread.play .t4{animation-delay:2.7s;} .thread.play .t5{animation-delay:3.6s;} .thread.play .t6{animation-delay:4.5s;}
-  .thread.play .t7{animation-delay:5.6s;}
+  .thread.play .t7{animation-delay:5.6s;} .thread.play .t8{animation-delay:6.5s;}
   @keyframes pop{to{opacity:1; transform:none;}}
   .frame-cap{font-family:var(--mono); font-size:.68em; color:var(--ink-soft); text-align:center; padding-top:12px;}
 
@@ -191,7 +191,7 @@
 <header class="wrap hero">
   <div>
     <h1><span class="miss">Miss the call.</span><br><span class="keep">Keep the renter.</span></h1>
-    <p class="lead">When a renter calls your leasing office and nobody can answer, they get a text back within sixty seconds — their questions answered, their tour booked — instead of dialing the next building on their list.</p>
+    <p class="lead">When a renter calls your leasing office and nobody can answer, they get a text back within sixty seconds — their questions answered and their tour request in your team's hands — instead of dialing the next building on their list.</p>
     <div class="cta-row">
       <a class="btn btn-primary" href="mailto:hello@leadtotour.com?subject=Show%20me%20LeadToTour%20on%20my%20own%20line">See it on your own line</a>
       <a class="btn btn-ghost" href="#ledger">Read the receipt</a>
@@ -209,8 +209,9 @@
             <div class="bubble in t3">hi! do you have any 2 bedrooms open for october?</div>
             <div class="bubble out t4">We'd love to help with that. When are you hoping to move in?</div>
             <div class="bubble in t5">first week of october if possible</div>
-            <div class="bubble out t6">Perfect. Want to see it in person? We have tours Tue 4:30 or Sat 11:00.</div>
+            <div class="bubble out t6">Perfect. Want to come see it? Would Tue 4:30 or Sat 11:00 work?</div>
             <div class="bubble in t7">saturday works!! 🙌</div>
+            <div class="bubble out t8">Great — you're penciled in for Sat 11:00. The leasing team will text you shortly to confirm.</div>
           </div>
         </div>
       </div>
@@ -230,8 +231,8 @@
     <div class="lrow"><span class="t">6:12:31 PM</span><span class="e">Renter presses 1. Keypress logged with a timestamp.</span></div>
     <div class="lrow"><span class="t">6:13:02 PM</span><span class="e"><b>Text delivered</b> — under sixty seconds from the missed call.</span></div>
     <div class="lrow"><span class="t">6:13–6:19</span><span class="e">Short conversation: move-in date, bedrooms, tour times. The conversation your team would have had if they'd caught the phone.</span></div>
-    <div class="lrow win"><span class="t">6:19:47 PM</span><span class="e"><b>Tour booked for Saturday 11:00.</b> Guest card delivered to your team's dashboard.</span></div>
-    <div class="lrow"><span class="t">Monday 9 AM</span><span class="e">Your staff walks in to a name, a number, and a booked tour — instead of nothing at all.</span></div>
+    <div class="lrow win"><span class="t">6:19:47 PM</span><span class="e"><b>Renter asks for Saturday 11:00.</b> They're told the team will confirm — and the guest card lands on your dashboard.</span></div>
+    <div class="lrow"><span class="t">Monday 9 AM</span><span class="e">Your staff walks in to a name, a number, and a tour to confirm — instead of nothing at all.</span></div>
   </div>
 </section>
 
@@ -247,7 +248,7 @@
     <div class="reveal">
       <span class="eyebrow">For your team</span>
       <h2 class="sec-title">Every caught call becomes a clean guest card</h2>
-      <p class="sec-sub" style="margin-bottom:0;">No new software to learn. Who called, what they need, when they want to tour — on a simple page your team checks like email. And a hard rule built in: nothing gets quoted, promised, or signed without a human. The system hands your team the conversation. Your team closes it.</p>
+      <p class="sec-sub" style="margin-bottom:0;">No new software to learn. Who called, what they need, when they want to tour — on a simple page your team checks like email. And a hard rule built in: the system never quotes, promises, or books anything on its own. It hands your team the conversation and the time the renter asked for. Your team confirms it and closes it.</p>
     </div>
     <div class="gcard reveal">
       <div class="gc-head"><span class="gc-title">Guest card — Maple Court</span><span class="gc-time">SAT 6:19 PM</span></div>
@@ -255,7 +256,7 @@
         <dt>Phone</dt><dd>(508) 555-0184</dd>
         <dt>Move-in</dt><dd>First week of October</dd>
         <dt>Bedrooms</dt><dd>2 BR</dd>
-        <dt>Tour</dt><dd>Saturday 11:00 AM ✓</dd>
+        <dt>Tour</dt><dd>Asked for Sat 11:00 AM</dd>
       </dl>
       <span class="tag">CAUGHT AFTER HOURS — DELIVERED TO YOUR TEAM</span>
     </div>
@@ -279,7 +280,7 @@
   <div class="faq" style="margin-top:28px;">
     <details class="reveal">
       <summary>What happens if it makes a mistake?</summary>
-      <div class="a">It's not magic and we won't pretend it's flawless. Your number stays yours, your phones work exactly like today, and the system only wakes on calls nobody answered. Worst case, a renter gets your voicemail — which is what all of them get now. Best case, it catches the lead you were about to lose. If it can't understand a reply, it flags the raw message for your team instead of guessing.</div>
+      <div class="a">It's not magic and we won't pretend it's flawless. Your number stays yours, your phones work exactly like today, and the system only wakes on calls nobody answered. Worst case, a renter gets your voicemail — which is what all of them get now. Best case, it catches the lead you were about to lose. If it can't understand a reply, it flags the raw message for your team instead of guessing. And it never books or confirms a showing itself — it captures what the renter asked for and leaves the confirming to your people.</div>
     </details>
     <details class="reveal">
       <summary>Do I need new hardware or software?</summary>
